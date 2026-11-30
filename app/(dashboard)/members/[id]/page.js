@@ -26,7 +26,7 @@ import { ErrorState, CardSkeleton } from "@/components/ui/States";
 import { fetcher } from "@/lib/fetcher";
 import { reminderForMember } from "@/lib/whatsapp";
 import { formatDisplayDate } from "@/lib/dateUtils";
-import { formatIndiaPhone } from "@/lib/utils";
+import { buildTelLink, formatIndiaPhone } from "@/lib/utils";
 import { useGym } from "@/components/layout/GymContext";
 
 export default function MemberDetailPage({ params }) {
@@ -165,6 +165,14 @@ export default function MemberDetailPage({ params }) {
                   variant="outline"
                   className="h-10"
                 />
+                <a
+                  href={buildTelLink(member.phone)}
+                  aria-label={`Call ${member.name}`}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-pill border border-hairline bg-canvas px-4 text-sm font-medium text-ink transition hover:bg-canvas-soft-2 active:scale-[0.98]"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call
+                </a>
                 <Link
                   href={`/members/${member._id}/edit`}
                   className="btn-gradient inline-flex h-10 items-center gap-1.5 rounded-pill px-4 text-sm font-medium transition active:scale-[0.98]"

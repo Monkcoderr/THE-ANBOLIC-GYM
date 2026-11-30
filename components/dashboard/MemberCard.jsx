@@ -6,7 +6,7 @@ import { Phone, RefreshCw, AlertOctagon, ChevronRight, Sparkles } from "lucide-r
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import WhatsAppButton from "@/components/whatsapp/WhatsAppButton";
 import { reminderForMember } from "@/lib/whatsapp";
-import { cn, formatIndiaPhone } from "@/lib/utils";
+import { buildTelLink, cn, formatIndiaPhone } from "@/lib/utils";
 
 function expiryText(member) {
   if (member.status === "expired") {
@@ -105,6 +105,20 @@ function MemberCard({ member, onRenew, gymName, href }) {
           label="Info"
           variant="outline"
         />
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const tel = buildTelLink(member.phone);
+            if (tel) window.location.href = tel;
+          }}
+          aria-label={`Call ${member.name}`}
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-pill border border-hairline bg-canvas px-3 text-sm font-medium text-ink transition hover:bg-canvas-soft-2 active:scale-[0.98]"
+        >
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call
+        </button>
         {href && (
           <span className="ml-auto text-mute" aria-hidden="true">
             <ChevronRight className="h-5 w-5" />
